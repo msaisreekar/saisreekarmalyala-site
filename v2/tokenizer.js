@@ -1,0 +1,115 @@
+/* tokenizer.js: the hero window. "Sai Sreekar Malyala" is typed, split into six tokens, and every
+   token's attention arcs to "ai"; the heatmap fills and the output reads s + AI. Hovering a token draws
+   that token's own attention. Runs once on load and again when the pointer enters the window.
+   Without script, or under reduced motion, the window stands finished. The weights are illustrative. */
+(() => {
+  const win = document.querySelector('[data-tok]');
+  if (!win) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const labels = ['S', 'ai', '␣Sre', 'ekar', '␣Mal', 'yala'];
+  // row = the token that looks, column = the token it looks at
+  const W = [
+    [.30, .52, .06, .04, .04, .04],
+    [.12, .71, .05, .04, .04, .04],
+    [.08, .46, .24, .14, .04, .04],
+    [.05, .41, .22, .24, .04, .04],
+    [.06, .38, .10, .08, .26, .12],
+    [.04, .36, .06, .08, .22, .24],
+  ];
+  const AI = 1;
+  const stage = win.querySelector('[data-tok-stage]');
+  const svg = win.querySelector('[data-tok-arcs]');
+  const chips = [...win.querySelectorAll('.tok__t')];
+  const str = win.querySelector('[data-tok-str]');
+  const out = win.querySelector('.tok__out');
+  const heat = win.querySelector('[data-tok-heat]');
+  const full = str.textContent;
+
+  // heatmap: a header row, then one row per token
+  const cells = [];
+  heat.append(Object.assign(document.createElement('span'), { className: 'top' }));
+  labels.forEach(l => heat.append(Object.assign(document.createElement('span'), { className: 'lab top', textContent: l })));
+  W.forEach((row, r) => {
+    heat.append(Object.assign(document.createElement('span'), { className: 'lab', textContent: labels[r] }));
+    row.forEach((w, c) => {
+      const s = document.createElement('span');
+      s.className = 'c' + (c === AI ? ' is-hi' : '');
+      s.style.setProperty('--w', Math.min(1, w * 1.35).toFixed(3));
+      s.textContent = w.toFixed(2);
+      heat.append(s); cells.push(s);
+    });
+  });
+
+  // arcs from one token to others, height and weight from the attention
+  let focus = null; // null: everyone to "ai"
+  function pairs() {
+    if (focus === null) return W.map((row, r) => [r, AI, row[AI]]).filter(p => p[0] !== AI);
+    return W[focus].map((w, c) => [focus, c, w]).filter(p => p[0] !== p[1]);
+  }
+  function draw(animate) {
+    const box = stage.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    svg.replaceChildren();
+    const pts = chips.map(ch => { const b = ch.getBoundingClientRect(); return [b.left - box.left + b.width / 2, b.top - box.top - 6]; });
+    const maxH = parseFloat(getComputedStyle(stage).paddingTop) - 10;
+    pairs().forEach(([a, b, w], k) => {
+      const [x1, y1] = pts[a], [x2, y2] = pts[b];
+      const h = Math.min(maxH, 26 + Math.abs(x2 - x1) * .42);
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', `M${x1} ${y1} C${x1} ${y1 - h} ${x2} ${y2 - h} ${x2} ${y2}`);
+      p.style.strokeWidth = (1 + w * 7).toFixed(2);
+      p.style.opacity = (.25 + w * 1.1).toFixed(2);
+      svg.append(p);
+      if (animate) {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+        setTimeout(() => { p.classList.add('is-draw'); p.style.strokeDashoffset = 0; }, 30 + k * 110);
+      }
+    });
+  }
+  function setFocus(i) {
+    focus = i;
+    chips.forEach((ch, k) => ch.classList.toggle('is-focus', k === i));
+    cells.forEach((c, k) => c.classList.toggle('is-hi', i === null ? k % 6 === AI : Math.floor(k / 6) === i));
+    draw(false);
+  }
+  chips.forEach((ch, i) => {
+    ch.addEventListener('pointerenter', () => { if (!running) setFocus(i); });
+    ch.addEventListener('pointerleave', () => { if (!running) setFocus(null); });
+  });
+
+  // the run
+  let running = false, timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    running = true; focus = null;
+    win.classList.add('is-run');
+    chips.forEach(c => c.classList.remove('is-in', 'is-focus'));
+    cells.forEach(c => c.classList.remove('is-in'));
+    out.classList.remove('is-in');
+    svg.replaceChildren();
+    str.textContent = '';
+    let t = 350;
+    for (let i = 1; i <= full.length; i++) at(t + i * 38, () => { str.textContent = full.slice(0, i); });
+    t += full.length * 38 + 250;
+    chips.forEach((c, i) => at(t + i * 110, () => c.classList.add('is-in')));
+    t += chips.length * 110 + 300;
+    at(t, () => draw(true));
+    t += 800;
+    at(t, () => out.classList.add('is-in'));
+    t += 400;
+    cells.forEach((c, i) => at(t + i * 22, () => c.classList.add('is-in')));
+    t += cells.length * 22 + 200;
+    at(t, () => { setFocus(null); running = false; });
+  }
+
+  const ready = () => {
+    if (reduced) { draw(false); return; }
+    run();
+    win.addEventListener('click', () => { if (!running) run(); });
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
+  new ResizeObserver(() => { if (!running) draw(false); }).observe(stage);
+})();
