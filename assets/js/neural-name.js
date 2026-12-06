@@ -35,13 +35,11 @@
   const ease = (k) => 1 - Math.pow(1 - Math.min(Math.max(k, 0), 1), 3);
 
   function box() {
-    const hr = hero.getBoundingClientRect();
+    const hr = canvas.getBoundingClientRect();
     const ir = inner.getBoundingClientRect();
-    const wrap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wrap')) || 1240;
-    const gut = Math.max(16, Math.min(48, W * 0.04));
-    const left = Math.max(gut, (W - wrap) / 2);
-    const right = W - left;
-    const top = 64 + (W < 640 ? 8 : 20);
+    const left = ir.left - hr.left;              // the letters sit on the page's content edges
+    const right = ir.right - hr.left;
+    const top = W < 640 ? 8 : 20;
     const bottom = Math.max(top + 120, ir.top - hr.top - (W < 640 ? 10 : 28));
     return { left, right, top, bottom };
   }
@@ -99,7 +97,7 @@
   }
 
   function build() {
-    const r = hero.getBoundingClientRect();
+    const r = canvas.getBoundingClientRect();
     W = r.width; H = r.height;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
@@ -272,12 +270,12 @@
 
   // pointer
   hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
+    const r = canvas.getBoundingClientRect();
     pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
   });
   hero.addEventListener('pointerleave', () => { pointer = null; });
   canvas.addEventListener('click', (e) => {
-    const r = hero.getBoundingClientRect();
+    const r = canvas.getBoundingClientRect();
     const cx = e.clientX - r.left, cy = e.clientY - r.top;
     for (const p of parts) {
       const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1;

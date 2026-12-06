@@ -34,18 +34,11 @@
     }
   }
 
-  // things that play once when they come into view
-  const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-seen'); seen.unobserve(e.target); }
-  }, { threshold: 0.35 });
-  document.querySelectorAll('[data-scan], .chat, .close').forEach((el) => seen.observe(el));
-
-  // the Copilot chat replays when hovered
+  // the Copilot chat rests finished and replays its run when hovered
   const chat = document.querySelector('.chat');
   if (chat && !reduced) {
     chat.addEventListener('mouseenter', () => {
-      if (!chat.classList.contains('is-seen')) return;
-      chat.classList.remove('is-seen'); void chat.offsetWidth; chat.classList.add('is-seen');
+      chat.classList.remove('is-playing'); void chat.offsetWidth; chat.classList.add('is-playing');
     });
   }
 })();

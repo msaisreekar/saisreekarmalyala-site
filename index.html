@@ -20,12 +20,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
   <header class="nav" data-nav>
     <div class="wrap nav__row">
+      <a class="skip" href="#main">Skip to content</a>
       <a class="nav__mark" href="#top" aria-label="Sai Sreekar Malyala, back to top">
         <span class="nav__s">s</span><span class="nav__ai">ai</span><span class="nav__dot">.</span>
       </a>
@@ -44,35 +46,31 @@
     <section class="hero" id="top" data-enter>
       <canvas class="hero__canvas" data-neural aria-hidden="true"></canvas>
       <div class="hero__still" aria-hidden="true"><span class="s">S</span><span class="ai">AI</span></div>
-      <div class="wrap hero__inner">
-        <div class="hero__lead">
+      <div class="wrap hero__inner g12">
+        <div class="hero__lead full">
           <p class="hero__prompt mono" aria-hidden="true"><span class="hero__caret">&gt;</span> <span data-type-line>parse("sai")</span></p>
           <p class="hero__name">Sai Sreekar Malyala</p>
+        </div>
+        <div class="hero__lead l">
           <h1 class="hero__title">AI engineer building agents, <em>MCP servers</em> and Copilot extensions</h1>
         </div>
-        <div class="hero__side">
+        <div class="hero__side r">
           <p class="hero__sub">2.8 years at Accenture turning natural-language prompts into branches, pull requests and enterprise workflows. Based in Hyderabad.</p>
           <div class="hero__actions">
             <a class="btn" href="mailto:saisreekarmalyala@gmail.com">Email me</a>
             <a class="btn btn--ghost" href="#projects">See my projects</a>
           </div>
         </div>
-      </div>
-      <div class="wrap hero__foot">
-        <button class="hero__pause mono" type="button" data-pause aria-pressed="false">Pause animation</button>
-        <span class="hero__hint mono" aria-hidden="true">move your cursor through the letters</span>
+        <div class="hero__foot full">
+          <button class="hero__pause mono" type="button" data-pause aria-pressed="false">Pause animation</button>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="sec about" id="about">
-      <div class="wrap about__grid">
-        <figure class="about__photo" data-scan>
-          <img src="assets/img/sai.jpg" alt="Sai Sreekar Malyala smiling on a wooden forest boardwalk, wearing glasses and a red pullover" width="960" height="1120" loading="lazy">
-          <span class="scan__box" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="scan__line" aria-hidden="true"></span>
-        </figure>
-        <div class="about__text">
+    <section class="sec about g2m" id="about">
+      <div class="wrap about__grid g12">
+        <div class="about__text l">
           <h2>Engineer at Accenture, <span class="muted">Hyderabad.</span></h2>
           <p class="lead">I build the agent side of enterprise GenAI: GitHub Copilot agents that create Azure DevOps branches and raise pull requests from a sentence, MCP servers that give models safe access to company systems, and the Java and serverless backends under them.</p>
           <dl class="facts">
@@ -82,15 +80,20 @@
             <div><dt>B.Tech, CSE</dt><dd>Anurag College of Engineering, 2023</dd></div>
           </dl>
         </div>
+        <figure class="about__photo r" data-scan>
+          <img src="assets/img/sai.jpg" alt="Sai Sreekar Malyala smiling on a wooden forest boardwalk, wearing glasses and a red pullover" width="960" height="1120" loading="lazy">
+          <span class="scan__box" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="scan__line" aria-hidden="true"></span>
+        </figure>
       </div>
     </section>
 
     <!-- WORK -->
-    <section class="sec work" id="work">
+    <section class="sec work g2m" id="work">
       <div class="wrap">
         <h2>Work at Accenture. <span class="muted">Two roles since 2024.</span></h2>
-        <div class="work__grid">
-          <ol class="roles">
+        <div class="work__grid g12">
+          <ol class="roles l">
             <li class="role">
               <p class="role__when mono">May 2026 – now · Hyderabad</p>
               <h3>Packaged App Development Analyst</h3>
@@ -111,7 +114,7 @@
             </li>
           </ol>
 
-          <div class="chat" aria-label="Example of a Copilot agent conversation">
+          <div class="chat r" aria-label="Example of a Copilot agent conversation">
             <div class="chat__bar">
               <img src="assets/icons/github-copilot.svg" alt="" width="20" height="17" class="ic-ink">
               <span>Copilot Chat</span>
@@ -137,7 +140,7 @@
     </section>
 
     <!-- PROJECTS -->
-    <section class="sec projects" id="projects">
+    <section class="sec projects g2m" id="projects">
       <div class="wrap">
         <h2>Projects. <span class="muted">From hackathon prize to paid SaaS.</span></h2>
         <div class="cards">
@@ -222,58 +225,63 @@
       </div>
     </section>
 
+    <!-- MOMENT (dealt: word-highlight): the statement lights up word by word as it scrolls past -->
+    <section class="sec statement" id="approach" data-moment="word-highlight" aria-label="How I work">
+      <div class="wrap">
+        <p class="mono statement__label">How I work</p>
+        <p class="mo-wh__text">I turn a sentence typed in chat into the branch, the pull request and the release a team ships, and I build the <strong>MCP servers</strong> that let agents reach company systems without handing them the keys.</p>
+      </div>
+    </section>
+
     <!-- STACK -->
-    <section class="sec stack" id="stack">
+    <section class="sec stack g2m" id="stack">
       <div class="wrap">
         <h2>Tools I build with. <span class="muted">Models, agents and the backends under them.</span></h2>
         <ul class="tiles">
-          <li><img src="assets/icons/claude.svg" alt="" width="40" height="40"><span>Claude</span></li>
-          <li><img src="assets/icons/mcp.svg" alt="" width="36" height="40" class="ic-ink"><span>MCP</span></li>
-          <li><img src="assets/icons/github-copilot.svg" alt="" width="40" height="33" class="ic-ink"><span>GitHub Copilot</span></li>
-          <li><img src="assets/icons/openai.svg" alt="" width="39" height="40" class="ic-ink"><span>OpenAI</span></li>
-          <li><img src="assets/icons/azure.svg" alt="" width="40" height="38"><span>Azure DevOps</span></li>
-          <li><img src="assets/icons/java.svg" alt="" width="30" height="40"><span>Java</span></li>
-          <li><img src="assets/icons/python.svg" alt="" width="40" height="40"><span>Python</span></li>
-          <li><img src="assets/icons/nodejs.svg" alt="" width="35" height="40"><span>Node.js</span></li>
-          <li><img src="assets/icons/adobe-icon.svg" alt="" width="40" height="35"><span>Adobe AEM</span></li>
-          <li><img src="assets/icons/netlify.svg" alt="" width="40" height="35"><span>Netlify</span></li>
-          <li><img src="assets/icons/docker.svg" alt="" width="40" height="29"><span>Docker</span></li>
-          <li><img src="assets/icons/postman.svg" alt="" width="40" height="40"><span>Postman</span></li>
+          <li><img class="ic" src="assets/icons/claude.svg" alt="" width="40" height="40"><span>Claude</span></li>
+          <li><img class="ic ic-ink" src="assets/icons/mcp.svg" alt="" width="36" height="40"><span>MCP</span></li>
+          <li><img class="ic ic-ink" src="assets/icons/github-copilot.svg" alt="" width="40" height="33"><span>GitHub Copilot</span></li>
+          <li><img class="ic ic-ink" src="assets/icons/openai.svg" alt="" width="39" height="40"><span>OpenAI</span></li>
+          <li><img class="ic" src="assets/icons/azure.svg" alt="" width="40" height="38"><span>Azure DevOps</span></li>
+          <li><img class="ic" src="assets/icons/java.svg" alt="" width="30" height="40"><span>Java</span></li>
+          <li><img class="ic" src="assets/icons/python.svg" alt="" width="40" height="40"><span>Python</span></li>
+          <li><img class="ic" src="assets/icons/nodejs.svg" alt="" width="35" height="40"><span>Node.js</span></li>
+          <li><img class="ic" src="assets/icons/adobe-icon.svg" alt="" width="40" height="35"><span>Adobe AEM</span></li>
+          <li><img class="ic" src="assets/icons/netlify.svg" alt="" width="40" height="35"><span>Netlify</span></li>
+          <li><img class="ic" src="assets/icons/docker.svg" alt="" width="40" height="29"><span>Docker</span></li>
+          <li><img class="ic" src="assets/icons/postman.svg" alt="" width="40" height="40"><span>Postman</span></li>
         </ul>
         <div class="certs">
           <h3>Certifications and awards</h3>
           <ul class="certs__list">
-            <li><img src="assets/icons/anthropic.svg" alt="" width="28" height="20" class="ic-ink"><span>Claude Certified Architect, Foundations</span><span class="mono">Anthropic · 2026</span></li>
-            <li><img src="assets/icons/adobe-icon.svg" alt="" width="22" height="19"><span>Adobe Certified Expert, AEM Sites Developer</span><span class="mono">Adobe · 2026</span></li>
+            <li><img class="ic ic-ink" src="assets/icons/anthropic.svg" alt="" width="28" height="20"><span>Claude Certified Architect, Foundations</span><span class="mono">Anthropic · 2026</span></li>
+            <li><img class="ic" src="assets/icons/adobe-icon.svg" alt="" width="22" height="19"><span>Adobe Certified Expert, AEM Sites Developer</span><span class="mono">Adobe · 2026</span></li>
             <li><span class="dotmark"></span><span>Reinvention with Agentic AI</span><span class="mono">Stanford HAI · 2025</span></li>
             <li><span class="dotmark"></span><span>Generative AI Leader</span><span class="mono">Google · 2025</span></li>
-            <li><img src="assets/icons/github-copilot.svg" alt="" width="22" height="18" class="ic-ink"><span>GitHub Copilot</span><span class="mono">Microsoft · 2025</span></li>
+            <li><img class="ic ic-ink" src="assets/icons/github-copilot.svg" alt="" width="22" height="18"><span>GitHub Copilot</span><span class="mono">Microsoft · 2025</span></li>
             <li><span class="dotmark dotmark--accent"></span><span>iCHAMP Client Focus Award and FY26 January MVP</span><span class="mono">Accenture · 2026</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- CLOSE -->
-    <section class="sec close" id="contact">
-      <div class="wrap close__inner">
-        <p class="close__big" aria-hidden="true"><span class="s">s</span><span class="ai">ai</span></p>
-        <h2>Open to GenAI and AI agent roles. <span class="muted">Write to me about yours.</span></h2>
-        <div class="close__actions">
-          <a class="btn" href="mailto:saisreekarmalyala@gmail.com">Email me</a>
-          <a class="btn btn--ghost" href="https://linkedin.com/in/msaisreekar" rel="noopener">See my LinkedIn</a>
-          <a class="btn btn--ghost" href="https://github.com/msaisreekar" rel="noopener">See my GitHub</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot__row">
-      <span>© 2026 Sai Sreekar Malyala · Hyderabad, India</span>
-      <span>Product names and logos are trademarks of their owners.</span>
+  <!-- CLOSE -->
+  <footer class="closing close" id="contact">
+    <div class="wrap close__inner">
+      <p class="close__big" aria-hidden="true"><span class="s">s</span><span class="ai">ai</span></p>
+      <h2>Open to GenAI and AI agent roles. <span class="muted">Write to me about yours.</span></h2>
+      <div class="close__actions">
+        <a class="btn" href="mailto:saisreekarmalyala@gmail.com"><img class="ic" src="assets/icons/ui-mail.svg" alt="" width="18" height="18">Email me</a>
+        <a class="btn btn--ghost" href="https://linkedin.com/in/msaisreekar" rel="noopener"><img class="ic ic-inv" src="assets/icons/ui-linkedin.svg" alt="" width="18" height="18">See my LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/msaisreekar" rel="noopener"><img class="ic ic-inv" src="assets/icons/github.svg" alt="" width="18" height="18">See my GitHub</a>
+      </div>
+      <p class="foot__line">© 2026 Sai Sreekar Malyala · Hyderabad, India · Product names and logos are trademarks of their owners.</p>
     </div>
   </footer>
+
+  <script type="module" src="assets/moments/moments.js"></script>
 
   <script src="assets/js/neural-name.js" defer></script>
   <script src="assets/js/site.js" defer></script>
