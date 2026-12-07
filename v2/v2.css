@@ -56,7 +56,7 @@
 .tok__arcs path.is-draw { transition: stroke-dashoffset .7s var(--ease, ease); }
 
 /* the result card over the window's lower-left corner */
-.about__art > .tok-card { position: absolute; left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hero__art > .tok-card { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
 .tok-card { padding: 16px 18px; border-radius: var(--r-md); background: #f7f4ee; color: #0b0b0c; box-shadow: 0 20px 50px -12px rgb(0 0 0 / .5); font-size: 13px; }
 .tok-card__row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .tok-card h5 { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
@@ -76,7 +76,7 @@
   .tok__body { gap: 14px; padding: 16px var(--ly-cut-room) 16px 16px; }
   .tok__stage { padding-top: 56px; }
   .tok__t { font-size: 14px; padding: 6px 7px; }
-  .tok__file { display: none; }
+  .tok__heat, .tok__file { display: none; }
   .tok__big { font-size: 48px; }
 }
 
@@ -117,7 +117,7 @@
 .close__word span { color: var(--accent); }
 
 /* the hero frame's lit ground in ember tones, so the shader glows orange on black */
-.about__art { --ground-bg: #24130c; --ground-surface: #5c2814; --ground-ink: #efece6; --ground-accent: #ff7043; }
+.hero__art { --ground-bg: #24130c; --ground-surface: #5c2814; --ground-ink: #efece6; --ground-accent: #ff7043; }
 /* the consent steps are done, not crossed out */
 #projects .ui-check.is-done .ui-check__label { text-decoration: none; opacity: 1; }
 
@@ -198,49 +198,34 @@ footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: f
 footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(min-content, 1fr) auto; }
 .close--word .close__word { margin-top: auto; }
 
-/* ---------- hero: the photograph, the tokenizer window laid over its lower-left corner ---------- */
-.hero__photo > img { object-position: 50% 40%; }
-.tok--float {
-  --ly-cut-room: 22px; position: absolute; z-index: 2; left: var(--s-5); bottom: var(--s-5);
-  width: min(440px, calc(100% - 2 * var(--s-5))); height: auto; cursor: pointer;
-  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .75), 0 0 0 1px rgb(0 0 0 / .3);
-}
-.tok--float .tok__body { gap: 14px; padding: 16px 20px 18px; }
-.tok--float .tok__stage { padding-top: 58px; }
-.tok--float .tok__big { font-size: clamp(36px, 3.2vw, 48px); }
-/* stacked (under 1024): the photograph first, the words under it */
-@media (max-width: 1023px) {
-  .hero--split .hero__grid > .hero__photo { order: -1; margin: 0 0 var(--s-6); }
-}
+/* ---------- a phone: Sai's photograph first, the tokenizer shrunk to its token row under it ---------- */
+.hero__pic { display: none; }
 @media (max-width: 639px) {
-  .tok--float { left: var(--s-3); right: var(--s-3); bottom: var(--s-3); width: auto; height: auto; font-size: 11px; }
-  .tok--float .tok__bar { display: none; }
-  .tok--float .tok__body { padding: 10px 12px 12px; gap: 6px; }
-  .tok--float .tok__stage { padding-top: 30px; }
-  .tok--float .tok__out { display: none; }
-  .tok--float .tok__t { font-size: 13px; padding: 5px 6px; }
-  .tok--float .tok__big { font-size: 30px; }
-}
-
-/* ---------- about: the attention heatmap on the lit ground ---------- */
-.about__art { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--ground-bg); height: min(708px, calc(100svh - 192px)); min-height: 0; }
-.attn {
-  position: absolute; z-index: 1; left: var(--s-8); top: var(--s-8); right: -28px;
-  background: #0e0e10; color: #efece6; border: 1px solid rgb(255 112 67 / .16); border-radius: var(--r-md);
-  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .55); overflow: hidden; font-family: var(--font-mono); font-size: 13px;
-}
-.attn .tok__bar { padding-right: 48px; }
-.attn__body { display: grid; gap: 22px; padding: 26px 48px 30px 26px; }
-.attn .tok__in { margin: 0; }
-.attn .tok__heat { max-width: none; grid-template-columns: 56px repeat(6, minmax(0, 1fr)); gap: 4px; font-size: 12px; }
-.attn .tok__heat span { height: 40px; }
-.attn .tok__heat .top { height: 22px; }
-@media (max-width: 1023px) { .about__art { height: 560px; margin-top: var(--s-6); } .attn { left: var(--s-6); top: var(--s-6); } }
-@media (max-width: 639px) {
-  .about__art { height: 420px; }
-  .attn { left: var(--s-4); top: var(--s-4); }
-  .attn__body { padding: 16px 40px 18px 14px; gap: 14px; }
-  .attn .tok__heat { grid-template-columns: 40px repeat(6, minmax(0, 1fr)); gap: 3px; font-size: 10px; }
-  .attn .tok__heat span { height: 32px; }
-  .about__art > .tok-card { display: none; }
+  .hero--collage .hero__grid > .hero__art {
+    order: -1; margin: 0 0 var(--s-6); display: flex; flex-direction: column; gap: var(--s-3);
+    background: none; overflow: visible; border-radius: 0;
+  }
+  /* the effect script draws its ground with inline styles; on a phone the photograph replaces it */
+  .hero--collage .hero__art { background-color: transparent !important; }
+  .hero__art > :is(.fx-canvas, .loop-pause) { display: none !important; }
+  /* a portrait crop, head and shoulders; the hero grows past the screen by what the photograph needs */
+  .hero--collage { height: auto; min-height: 100svh; }
+  .hero--collage .hero__grid > .hero__art { flex: none; }
+  .hero__pic { display: block; height: 300px; width: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-lg); }
+  .hero__art > .ly-piece--main.tok { position: static; width: auto; height: auto; flex: none; }
+  .hero__art .tok :is(.tok__bar, .tok__in, .tok__out, .tok__heat) { display: none; }
+  .hero__art .tok .tok__body { padding: 8px 12px 10px; gap: 0; }
+  .hero__art .tok .tok__stage { padding-top: 30px; }
+  .hero__art .tok .tok__t { font-size: 13px; padding: 5px 6px; }
+  /* the About photograph would repeat the hero's: the words and facts stand alone */
+  .about__photo { display: none; }
+  /* the hero keeps its button on the first screen under the taller photograph: the two actions share a
+     row, the proof line waits for About's facts, and the headline steps down a size */
+  .hero--collage .hero__grid > .hero__art { margin-bottom: var(--s-5); }
+  .hero--collage h1 { font-size: 35px; }
+  .hero--collage .btn-row { flex-direction: row; align-items: center; }
+  .hero--collage .btn-row > .btn--primary { flex: 1 1 auto; }
+  .hero--collage .hero__proof { display: none; }
+  /* About without its photograph: the words run down the screen, the facts at its foot */
+  #about > .wrap > .about { flex: 1 1 auto; }
 }
