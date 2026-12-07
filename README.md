@@ -5,8 +5,9 @@ Personal portfolio of Sai Sreekar Malyala, AI engineer (agents, MCP servers, Git
 Plain HTML, CSS and JavaScript, no build step.
 
 - `index.html`: the page
-- `assets/js/neural-name.js`: the hero animation, where the "AI" in "SAI" becomes a live neural network
-- `assets/css/site.css`: styles
+- `assets/css/site.css`: page styles; `assets/css/mocks.css`: the app and post mock-ups
+- `assets/js/tokenizer.js`: the hero tokenizer and attention heatmap
+- `assets/system.css`, `assets/system.js`, `assets/layout`, `assets/motion`, `assets/ui`, `assets/effects`: the shared design system
 - `assets/icons/`: brand icons (credits in `icons-credits.json`)
 
 Run locally:
