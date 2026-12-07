@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
 <link rel="stylesheet" href="../assets/css/mocks.css?v=4">
-<link rel="stylesheet" href="v2.css?v=17">
+<link rel="stylesheet" href="v2.css?v=21">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -56,9 +56,9 @@
 </head>
 <body>
 <!-- type: software (an AI engineer's portfolio)
-     deal: hero collage, palette v1 black and orange (the client asked for v1's scheme), type funnel, radius soft, nav nav-mega, close close-word,
+     deal: hero split (was collage; the client asked for his photograph first), palette v1 black and orange (the client asked for v1's scheme), type funnel, radius soft, nav nav-mega, close close-word,
            footer footer-dark, rhythm space, buttons arrow, mark stack, ground sand
-     effect: grain-gradient in the hero frame, behind the tokenizer window
+     effect: grain-gradient behind the attention heatmap in About
      moments: line-carries-colour on #stack (the white section)
      v2 of the site: v1 lives at the root, this one at /v2/ until one is chosen. -->
 
@@ -108,9 +108,10 @@
 </header>
 
 <main id="top">
-  <!-- HERO (collage): the words on span-5; on span-6 start-7 a lit frame (grain-gradient) holding the
-       tokenizer window, cut by the frame's right and bottom edges, and one small result card -->
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <!-- HERO (split): the words on span-5; on span-6 start-7 Sai's photograph, with the tokenizer window laid
+       over its lower-left corner: the name is typed, split into six tokens, every token's attention arcs to
+       "ai" and the output reads s + AI. A stacked screen (under 1024) puts the photograph first. -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">AI engineer building agents and MCP servers</h1>
@@ -121,15 +122,16 @@
         </div>
         <p class="hero__proof">3rd prize at Agent ICON 2026 · An app live on Google Play</p>
       </div>
-      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="A tokenizer splits the name Sai Sreekar Malyala into six tokens; every token's attention points at the token ai, and the output reads s plus AI">
-        <div class="ly-piece ly-piece--main tok" aria-hidden="true" data-tok>
-          <div class="tok__bar">
+      <div class="hero__media span-6 start-7 hero__photo">
+        <img src="../assets/img/sai.jpg" alt="Sai Sreekar Malyala smiling on a wooden forest boardwalk, in glasses and a red pullover" width="960" height="1120" fetchpriority="high">
+        <div class="tok tok--float" data-tok role="img" aria-label="A tokenizer splits the name Sai Sreekar Malyala into six tokens; every token's attention points at the token ai, and the output reads s plus AI">
+          <div class="tok__bar" aria-hidden="true">
             <span class="tok__dots"><i></i><i></i><i></i></span>
-            <span class="tok__file">attention.ipynb</span>
+            <span class="tok__file">tokenize.py</span>
             <span class="tok__spacer"></span>
-            <span class="tok__chip">layer 12 · head 7</span>
+            <span class="tok__chip">6 tokens</span>
           </div>
-          <div class="tok__body">
+          <div class="tok__body" aria-hidden="true">
             <p class="tok__in"><span class="tok__k">&gt;&gt;&gt;</span><span>tokenize(<span class="tok__str" data-tok-str>"Sai Sreekar Malyala"</span>)</span></p>
             <div class="tok__stage" data-tok-stage>
               <svg class="tok__arcs" data-tok-arcs></svg>
@@ -138,21 +140,13 @@
               </div>
             </div>
             <p class="tok__out"><span class="tok__k">out</span><span class="tok__big">s <i>+</i> <b>AI</b></span></p>
-
-            <div class="tok__heat" data-tok-heat></div>
-         </div>
-        </div>
-        <div class="ly-piece ly-piece--note tok-card" aria-hidden="true" data-ly-steps="700">
-          <div class="tok-card__row"><h5>parse("sai")</h5><span class="tok-card__chip" data-step data-step-at="4">s + AI</span></div>
-          <div class="tok-card__line" data-step><i>✓</i><span><b>6 tokens</b> from the full name</span></div>
-          <div class="tok-card__line" data-step><i>✓</i><span>Attention peaks on <b>ai</b></span></div>
-          <div class="tok-card__line" data-step><i>✓</i><span>The AI was in the name all along</span></div>
+          </div>
         </div>
       </div>
     </div></div>
   </section>
 
-  <!-- ABOUT: one screen, the words on span-5 and the photograph on span-6 start-7, as the hero -->
+  <!-- ABOUT: one screen, the words on span-5 and the attention heatmap on span-6 start-7 -->
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="grid about">
@@ -168,8 +162,26 @@
             <div><dt>B.Tech, CSE</dt><dd>Anurag College of Engineering, 2023</dd></div>
           </dl>
         </div>
-        <div class="frame frame--photo span-6 start-7 about__photo">
-          <img class="frame__img" src="../assets/img/sai.jpg" alt="Sai Sreekar Malyala smiling on a wooden forest boardwalk, in glasses and a red pullover" width="960" height="1120" loading="lazy">
+        <!-- the attention heatmap behind the hero's tokenizer, on the page's one lit ground (grain-gradient, drawn once) -->
+        <div class="about__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="An attention heatmap for the six tokens of the name Sai Sreekar Malyala: every row's strongest weight falls on the token ai">
+          <div class="attn" aria-hidden="true">
+            <div class="tok__bar">
+              <span class="tok__dots"><i></i><i></i><i></i></span>
+              <span class="tok__file">attention.ipynb</span>
+              <span class="tok__spacer"></span>
+              <span class="tok__chip">layer 12 · head 7</span>
+            </div>
+            <div class="attn__body">
+              <p class="tok__in"><span class="tok__k">&gt;&gt;&gt;</span><span>attention(<span class="tok__str">"Sai Sreekar Malyala"</span>)</span></p>
+              <div class="tok__heat" data-tok-heat></div>
+            </div>
+          </div>
+          <div class="tok-card" aria-hidden="true">
+            <div class="tok-card__row"><h5>parse("sai")</h5><span class="tok-card__chip">s + AI</span></div>
+            <div class="tok-card__line"><i>✓</i><span><b>6 tokens</b> from the full name</span></div>
+            <div class="tok-card__line"><i>✓</i><span>Attention peaks on <b>ai</b></span></div>
+            <div class="tok-card__line"><i>✓</i><span>The AI was in the name all along</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -596,6 +608,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script src="tokenizer.js?v=3" defer></script>
+<script src="tokenizer.js?v=4" defer></script>
 </body>
 </html>

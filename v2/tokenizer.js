@@ -1,6 +1,7 @@
-/* tokenizer.js: the hero window. "Sai Sreekar Malyala" is typed, split into six tokens, and every
-   token's attention arcs to "ai"; the heatmap fills and the output reads s + AI. Hovering a token draws
-   that token's own attention. Runs once on load and again when the pointer enters the window.
+/* tokenizer.js: the hero window over the photograph. "Sai Sreekar Malyala" is typed, split into six
+   tokens, and every token's attention arcs to "ai"; the output reads s + AI. Hovering a token draws that
+   token's own attention, and lights its row in the About heatmap (built here from the same weights;
+   hovering a heatmap row does the same). Runs once on load and again when the window is clicked.
    Without script, or under reduced motion, the window stands finished. The weights are illustrative. */
 (() => {
   const win = document.querySelector('[data-tok]');
@@ -23,11 +24,12 @@
   const chips = [...win.querySelectorAll('.tok__t')];
   const str = win.querySelector('[data-tok-str]');
   const out = win.querySelector('.tok__out');
-  const heat = win.querySelector('[data-tok-heat]');
+  const heat = document.querySelector('[data-tok-heat]');
   const full = str.textContent;
 
   // heatmap: a header row, then one row per token
   const cells = [];
+  if (heat) {
   heat.append(Object.assign(document.createElement('span'), { className: 'top' }));
   labels.forEach(l => heat.append(Object.assign(document.createElement('span'), { className: 'lab top', textContent: l })));
   W.forEach((row, r) => {
@@ -38,8 +40,11 @@
       s.style.setProperty('--w', Math.min(1, w * 1.35).toFixed(3));
       s.textContent = w.toFixed(2);
       heat.append(s); cells.push(s);
+      s.addEventListener('pointerenter', () => { if (!running) setFocus(r); });
     });
   });
+  heat.addEventListener('pointerleave', () => { if (!running) setFocus(null); });
+  }
 
   // arcs from one token to others, height and weight from the attention
   let focus = null; // null: everyone to "ai"
