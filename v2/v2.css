@@ -145,27 +145,8 @@
 /* the closing name runs the .wrap from edge to edge (tokenizer.js sets --fit-fs from its measured width) */
 .close--word .close__word { font-size: var(--fit-fs, clamp(52px, 11.4vw, 168px)); white-space: pre; }
 
-/* ---------- apps: BestCard and BizKit screens ---------- */
-.bc, .bk { font-family: var(--font-text); color: #efece6; background: #17171a; border: 1px solid #2a2a2f; border-radius: 14px; padding: 18px; box-shadow: 0 24px 60px -18px rgb(0 0 0 / .45); }
-.bc__head { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.bc__icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--p-accent); color: #0b0b0c; font-weight: 600; }
-.bc__chip { margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid #34343a; font-size: 12px; color: #b0ada5; }
-.bc__ask { display: flex; align-items: center; gap: 8px; margin: 14px 0 10px; padding: 10px 12px; border-radius: 10px; background: #0e0e10; border: 1px solid #2a2a2f; font-size: 14px; color: #efece6; }
-.bc__ask svg { color: #8f8c85; }
-.bc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.bc__list li { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #1f1f23; font-size: 14px; }
-.bc__list li.is-top { background: rgb(255 112 67 / .14); box-shadow: inset 0 0 0 1px rgb(255 112 67 / .5); }
-.bc__list small { display: block; color: #8f8c85; font-size: 12px; }
-.bc__list b { font-weight: 500; }
-.bc__list em { font-style: normal; font-family: var(--font-display); font-size: 20px; color: var(--p-accent); }
-.bc__n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #2a2a2f; font-size: 12px; }
-.bc__note { margin: 10px 0 0; font-size: 11px; color: #8f8c85; }
-.bk__eyebrow { margin: 0; font-size: 12px; color: var(--p-accent); }
-.bk__title { margin: 4px 0 14px; font-family: var(--font-display); font-size: 22px; letter-spacing: -0.02em; }
-.bk__grid { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.bk__grid li { padding: 12px; border-radius: 10px; background: #1f1f23; border: 1px solid #2a2a2f; font-size: 13px; }
-.bk__grid li.is-on { border-color: var(--p-accent); background: rgb(255 112 67 / .12); }
-.bk__btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--p-accent); color: #0b0b0c; font-size: 13px; font-weight: 500; }
+/* ---------- apps: BestCard and BizKit (the mocks live in ../assets/css/mocks.css) ---------- */
+.bk__title { font-family: var(--font-display); }
 #apps .card > p:has(.link) { margin-top: var(--s-3); }
 
 /* ---------- awards: the list beside a results mock ---------- */
@@ -177,29 +158,14 @@
 .awards__what small { display: block; margin-top: 2px; font-size: var(--t-small); color: var(--muted); }
 .awards__when { flex: none; font-family: var(--font-mono); font-size: var(--t-small); color: var(--accent); }
 .awards__panel { --p-h: 100%; min-height: 460px; }
-.aw { display: grid; gap: 14px; }
-.aw__card { font-family: var(--font-text); color: #efece6; background: #17171a; border: 1px solid #2a2a2f; border-radius: 14px; padding: 16px 18px; box-shadow: 0 24px 60px -18px rgb(0 0 0 / .45); }
-.aw__row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.aw__row b { font-weight: 500; }
-.aw__trophy { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgb(255 112 67 / .16); color: var(--p-accent); }
-.aw__chip { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--p-accent); color: #0b0b0c; font-size: 12px; font-weight: 500; }
-.aw__line { margin: 10px 0 12px; font-size: 13px; color: #b0ada5; }
-.aw__podium { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; }
-.aw__podium li { display: grid; justify-items: center; align-content: start; gap: 4px; padding-top: 8px; border-radius: 8px 8px 0 0; background: #1f1f23; font-size: 12px; color: #8f8c85; }
-.aw__podium li:nth-child(1) { height: 96px; } .aw__podium li:nth-child(2) { height: 82px; } .aw__podium li:nth-child(3) { height: 68px; }
-.aw__podium li i { font-style: normal; font-family: var(--font-display); font-size: 18px; color: #efece6; }
-.aw__podium li.is-me { background: rgb(255 112 67 / .18); box-shadow: inset 0 0 0 1px var(--p-accent); color: var(--p-accent); }
-.aw__bar { height: 8px; border-radius: 4px; background: #26262b; overflow: hidden; }
-.aw__bar i { display: block; width: 33.3%; height: 100%; background: var(--p-accent); }
-.aw__scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: #8f8c85; }
 @media (max-width: 639px) { .awards__panel { min-height: 420px; } }
 
 /* ---------- apps: picture first ---------- */
-#apps .panel { --p-h: 300px; height: var(--p-h); aspect-ratio: auto; }
+#apps .panel { --p-h: 330px; height: var(--p-h); aspect-ratio: auto; }
 #apps .app > h3 { margin-top: var(--s-5); }
 /* projects: taller panels so the section fills its screen */
 #projects .panel { --p-h: 340px; }
-@media (max-width: 639px) { #projects .panel, #apps .panel { --p-h: 220px; height: 220px; aspect-ratio: auto; } }
+@media (max-width: 639px) { #projects .panel { --p-h: 328px; height: 328px; aspect-ratio: auto; } #apps .panel { --p-h: 452px; height: 452px; } }
 
 /* the footer: the head and the full-width name take their own height, the links sit at the foot */
 .close--word .close__word { line-height: .9; padding-top: .1em; overflow: visible; margin-top: var(--s-5); }
@@ -210,3 +176,18 @@
 .closing__links { gap: var(--s-5); }
 /* phone: projects and apps are two screens; their one group runs both, so nothing stretches */
 @media (max-width: 639px) { :is(#projects, #apps) > .wrap > .group { grid-row: 1 / -1; } }
+
+/* ---------- figma makeathon: the words beside ben's like over the real post ---------- */
+.figma { align-items: stretch; }
+.figma__text { display: flex; flex-direction: column; }
+.figma__facts { margin: auto 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.figma__facts dt { font-family: var(--font-display); font-size: 28px; letter-spacing: -0.02em; color: var(--accent); }
+.figma__facts dd { margin: 4px 0 0; color: var(--muted); font-size: var(--t-small); }
+.figma__text .btn-row { margin: var(--s-6) 0 var(--s-6); }
+.figma__panel { --p-h: 100%; min-height: 640px; height: 100%; aspect-ratio: auto; }
+.figma__panel .mk-fill { padding-top: 40px; }
+@media (max-width: 639px) {
+  .figma__panel { min-height: 520px; }
+  .figma__panel .mk-fill { padding: 20px 14px 0; }
+  .figma__facts dt { font-size: 22px; }
+}

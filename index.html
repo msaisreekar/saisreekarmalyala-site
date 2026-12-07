@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=8">
+  <link rel="stylesheet" href="assets/css/mocks.css?v=4">
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
@@ -35,6 +36,9 @@
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
+        <a href="#apps">Apps</a>
+        <a href="#figma">Figma</a>
+        <a href="#awards">Awards</a>
         <a href="#stack">Stack</a>
       </nav>
       <a class="btn btn--small" href="mailto:saisreekarmalyala@gmail.com">Email me</a>
@@ -60,6 +64,7 @@
             <a class="btn" href="mailto:saisreekarmalyala@gmail.com">Email me</a>
             <a class="btn btn--ghost" href="#projects">See my projects</a>
           </div>
+          <p class="hero__proof mono">3rd prize at Agent ICON 2026 · An app live on Google Play</p>
         </div>
         <div class="hero__foot full">
           <button class="hero__pause mono" type="button" data-pause aria-pressed="false">Pause animation</button>
@@ -75,8 +80,8 @@
           <p class="lead">I build the agent side of enterprise GenAI: GitHub Copilot agents that create Azure DevOps branches and raise pull requests from a sentence, MCP servers that give models safe access to company systems, and the Java and serverless backends under them.</p>
           <dl class="facts">
             <div><dt>2.8+ years</dt><dd>shipping production code at Accenture</dd></div>
-            <div><dt>3rd prize</dt><dd>Agent ICON hackathon, July 2026</dd></div>
-            <div><dt>5 certifications</dt><dd>including Claude Certified Architect</dd></div>
+            <div><dt>5 awards</dt><dd>2 hackathons, 3 Accenture honours</dd></div>
+            <div><dt>5+ certifications</dt><dd>including Claude Certified Architect</dd></div>
             <div><dt>B.Tech, CSE</dt><dd>Anurag College of Engineering, 2023</dd></div>
           </dl>
         </div>
@@ -225,6 +230,144 @@
       </div>
     </section>
 
+    <!-- APPS: BestCard (live on Google Play) and BizKit (Vibe Hacks 2.0 entry); the mocks live in assets/css/mocks.css -->
+    <section class="sec apps g2m" id="apps">
+      <div class="wrap">
+        <h2>Apps. <span class="muted">One on Google Play, one from a hackathon.</span></h2>
+        <div class="cards cards--2">
+          <article class="card app">
+            <div class="card__vis card__vis--app" role="img" aria-label="BestCard on Google Play: 50+ downloads, and three store screenshots: the app's start screen, your saved cards, and recommendations for a Zudio purchase with Axis Bank Ace first at 2%">
+              <div class="mk-fill">
+                <div class="ps" aria-hidden="true">
+                  <div class="ps__app">
+                    <img class="ps__icon" src="assets/img/bestcard-icon.png" alt="">
+                    <div class="ps__name"><b>BestCard</b><span>Sai Sreekar</span></div>
+                    <div class="ps__stats"><div><b>50+</b><span>Downloads</span></div><div><b>3+</b><span>Rated for</span></div></div>
+                  </div>
+                  <div class="ps__shots">
+                    <div class="ps__shot">
+                      <p class="ps__cap">Choose the right card, earn more cashback</p>
+                      <div class="ps__screen"><div class="ps__splash"><img src="assets/img/bestcard-icon.png" alt=""><b>Best Card</b></div></div>
+                    </div>
+                    <div class="ps__shot">
+                      <p class="ps__cap">All your cards in one place</p>
+                      <div class="ps__screen">
+                        <p class="ps__bar">Best Card</p>
+                        <p class="ps__h">My Cards</p>
+                        <div class="ps__cards"><div class="ps__card"><small>Axis Bank</small><b>Ace</b></div><div class="ps__card"><small>ICICI Bank</small><b>Amazon Pay</b></div></div>
+                        <div class="ps__field ps__field--search" data-label="Search card">icici</div>
+                        <div class="ps__res is-on"><span>ICICI Bank · Amazon Pay</span><i></i></div>
+                      </div>
+                    </div>
+                    <div class="ps__shot">
+                      <p class="ps__cap">Get Best Card recommendations</p>
+                      <div class="ps__screen">
+                        <p class="ps__bar">Best Card</p>
+                        <div class="ps__field" data-label="Which of my cards is better for">zudio</div>
+                        <p class="ps__label ps__label--b">Recommendations (best first)</p>
+                        <div class="ps__rec is-top"><span><b>Axis Bank · Ace</b><small>All other spends</small></span><em>2.0%</em></div>
+                        <div class="ps__rec"><span><b>ICICI Bank · Amazon Pay</b><small>All other spends</small></span><em>1.0%</em></div>
+                        <div class="ps__rec"><span><b>Axis Bank · Airtel</b><small>All other spends</small></span><em>1.0%</em></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <p class="card__tag mono">Google Play · 50+ downloads</p>
+            <h3>BestCard picks your best cashback card</h3>
+            <p class="card__desc">My Android app on Google Play, built with ChatGPT and Cursor. Name a shop and it ranks your own cards by cashback, offline, with no logins and no data collected.</p>
+            <p class="card__link"><a href="https://play.google.com/store/apps/details?id=com.sreekar.cashbackcard" rel="noopener">Get BestCard on Google Play <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article class="card app">
+            <div class="card__vis card__vis--app" role="img" aria-label="BizKit asking which business app to build, with Inventory Manager chosen">
+              <div class="mk-fill mk-fill--pad">
+                <div class="bk" aria-hidden="true">
+                  <p class="bk__eyebrow">No coding required</p>
+                  <p class="bk__title">Choose your app type</p>
+                  <ul class="bk__grid">
+                    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14v9H3z M3 9h14 M6 12h3"/></svg>Payroll Tracker</li><li class="is-on"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6z M3 6l7 3.5L17 6 M10 9.5v8"/></svg>Inventory Manager</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 4.5h13v12h-13z M3.5 8h13 M7 2.5v3 M13 2.5v3 M7.5 12l1.8 1.8 3.4-3.6"/></svg>Attendance Tracker</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 2.5h10v15l-2-1.3-1.6 1.3-1.4-1.3-1.4 1.3L7 16.2l-2 1.3z M7.5 7h5 M7.5 10h5"/></svg>Expense Tracker</li><li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 5.5h2v2H4z M4 11h2v2H4z M9 6.5h7 M9 12h7"/></svg>Task Manager</li>
+                  </ul>
+                  <span class="bk__btn">Get started free</span>
+                </div>
+              </div>
+            </div>
+            <p class="card__tag mono">Vibe Hacks 2.0 · Lovable</p>
+            <h3>BizKit builds a business app in minutes</h3>
+            <p class="card__desc">My Vibe Hacks 2.0 entry on Lovable: payroll, inventory, attendance, expense and task tools with no code. It placed in the top 1,000 of 3,000 teams.</p>
+            <p class="card__link"><a href="https://bizkit-app-maker.lovable.app/" rel="noopener">Open BizKit <span aria-hidden="true">→</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIGMA MAKEATHON: ben's like over the real post -->
+    <section class="sec figma g2m" id="figma">
+      <div class="wrap figma__grid g12">
+        <div class="figma__text l">
+          <h2>Contra's CEO liked my Figma Makeathon entry.</h2>
+          <p class="lead">For the Figma Makeathon run by Contra, I built X Phone in Figma Make: a launch site for an imagined phone, with a page transition on its Reserve Now button. Ben, Contra's co-founder and CEO, liked the post.</p>
+          <div class="hero__actions"><a class="btn" href="https://xphone.figma.site" rel="noopener">Open X Phone</a></div>
+          <dl class="facts facts--3">
+            <div><dt>Sep 2025</dt><dd>posted on X</dd></div>
+            <div><dt>308</dt><dd>views</dd></div>
+            <div><dt>6</dt><dd>likes, one from Contra's CEO</dd></div>
+          </dl>
+        </div>
+        <div class="figma__vis r">
+          <div class="mk-fill">
+              <div class="xstack">
+                <div class="xn">
+                  <svg class="xn__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.884 13.19c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/></svg>
+                  <div class="xn__body">
+                    <img class="xn__av" src="assets/img/ben.jpg" alt="" width="40" height="40">
+                    <p class="xn__line"><b>ben</b><svg class="xn__tick" viewBox="0 0 22 22" aria-label="Verified account" role="img"><path fill="#1d9bf0" d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816z"/><path fill="#fff" d="M9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z"/></svg> liked your post</p>
+                    <p class="xn__quote">My submission for #FigmaMakeathon</p>
+                  </div>
+                  <img class="xn__thumb" src="assets/img/xphone.jpg" alt="" width="92" height="92">
+                </div>
+                <div class="xpost"><img src="assets/img/figma-post.jpg" alt="The X post: My submission for #FigmaMakeathon. What if Elon Musk launched a phone called X Phone? Click Reserve Now for a cool transition. Link: xphone.figma.site. It shows the X Phone site and has 6 likes and 308 views." width="1216" height="1343" loading="lazy"></div>
+              </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="sec awards-sec g2m" id="awards">
+      <div class="wrap awards__grid g12">
+        <div class="l">
+          <h2>Awards. <span class="muted">Two hackathons, three Accenture honours.</span></h2>
+          <ol class="awards">
+            <li><span class="awards__what"><b>Agent ICON hackathon, 3rd prize</b><small>Accenture Global IT India Innovation Hackathon, for TrustLens</small></span><span class="awards__when mono">Jul 2026</span></li>
+            <li><span class="awards__what"><b>Vibe Hacks 2.0, top 1,000 of 3,000 teams</b><small>Lovable hackathon by HackWithIndia, for <a href="https://bizkit-app-maker.lovable.app/" rel="noopener">BizKit</a></small></span><span class="awards__when mono">HackWithIndia</span></li>
+            <li><span class="awards__what"><b>FY26 June MVP</b><small>Accenture, team Argo</small></span><span class="awards__when mono">Jun 2026</span></li>
+            <li><span class="awards__what"><b>iCHAMP Client Focus Award</b><small>Accenture Song, for commitment to client service</small></span><span class="awards__when mono">Mar 2026</span></li>
+            <li><span class="awards__what"><b>FY26 January MVP</b><small>Accenture, for leading knowledge-transfer sessions</small></span><span class="awards__when mono">Jan 2026</span></li>
+          </ol>
+        </div>
+        <div class="awards__vis r" role="img" aria-label="Two result cards: TrustLens placed third at Agent ICON 2026, and BizKit placed in the top 1,000 of 3,000 teams at Vibe Hacks 2.0">
+          <div class="mk-fill mk-fill--mid">
+            <div class="aw" aria-hidden="true">
+              <div class="aw__card">
+                <div class="aw__row"><span class="aw__trophy"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Agent ICON 2026</b><span class="aw__chip">3rd prize</span></div>
+                <p class="aw__line">TrustLens · AI security layer for APIs, MCP and plugins</p>
+                <ol class="aw__podium"><li><i>1</i></li><li><i>2</i></li><li class="is-me"><i>3</i><span>TrustLens</span></li></ol>
+              </div>
+              <div class="aw__card">
+                <div class="aw__row"><span class="aw__trophy"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b>Vibe Hacks 2.0</b><span class="aw__chip">Top 1,000</span></div>
+                <p class="aw__line">BizKit · 3,000 teams entered</p>
+                <div class="aw__bar"><i></i></div>
+                <div class="aw__scale"><span>Top 1,000</span><span>3,000</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- MOMENT (dealt: word-highlight): the statement lights up word by word as it scrolls past -->
     <section class="sec statement" id="approach" data-moment="word-highlight" aria-label="How I work">
       <div class="wrap">
@@ -252,14 +395,13 @@
           <li><img class="ic" src="assets/icons/postman.svg" alt="" width="40" height="40"><span>Postman</span></li>
         </ul>
         <div class="certs">
-          <h3>Certifications and awards</h3>
+          <h3>Certifications</h3>
           <ul class="certs__list">
             <li><img class="ic ic-ink" src="assets/icons/anthropic.svg" alt="" width="28" height="20"><span>Claude Certified Architect, Foundations</span><span class="mono">Anthropic · 2026</span></li>
             <li><img class="ic" src="assets/icons/adobe-icon.svg" alt="" width="22" height="19"><span>Adobe Certified Expert, AEM Sites Developer</span><span class="mono">Adobe · 2026</span></li>
             <li><span class="dotmark"></span><span>Reinvention with Agentic AI</span><span class="mono">Stanford HAI · 2025</span></li>
             <li><span class="dotmark"></span><span>Generative AI Leader</span><span class="mono">Google · 2025</span></li>
             <li><img class="ic ic-ink" src="assets/icons/github-copilot.svg" alt="" width="22" height="18"><span>GitHub Copilot</span><span class="mono">Microsoft · 2025</span></li>
-            <li><span class="dotmark dotmark--accent"></span><span>iCHAMP Client Focus Award and FY26 January MVP</span><span class="mono">Accenture · 2026</span></li>
           </ul>
         </div>
       </div>
@@ -284,6 +426,6 @@
   <script type="module" src="assets/moments/moments.js"></script>
 
   <script src="assets/js/neural-name.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/site.js?v=3" defer></script>
 </body>
 </html>

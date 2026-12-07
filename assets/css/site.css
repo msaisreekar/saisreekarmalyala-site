@@ -286,11 +286,62 @@ p { margin: 0; }
 .statement__label { color: var(--accent); margin-bottom: 24px; }
 .statement .mo-wh__text { max-width: 22em; }
 
+/* hero proof line */
+.hero__proof { margin-top: 20px; color: var(--muted); }
+
+/* apps: two cards, each a mock from mocks.css on top */
+.cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card__vis--app { position: relative; aspect-ratio: auto; height: 308px; display: block; }
+.app .card__vis--app { margin-bottom: 16px; }
+.card__vis--app .mk-fill { padding-top: 14px; -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 30px), transparent calc(100% - 2px)); mask: linear-gradient(to bottom, #000 calc(100% - 30px), transparent calc(100% - 2px)); }
+.card__vis--app .mk-fill--pad { padding-top: 22px; -webkit-mask: none; mask: none; }
+.apps .cards { margin-top: 40px; }
+.card__vis--app .bk { padding: 14px 16px; }
+.card__vis--app .bk__title { margin-bottom: 10px; }
+.card__vis--app .bk__grid { margin-bottom: 10px; }
+.card__vis--app .bk__grid li { padding: 9px 12px; }
+.mk-fill--mid { justify-content: center; padding: 24px; -webkit-mask: none; mask: none; }
+.app h3 { margin-top: 2px; }
+.app .card__desc { margin: 10px 10px 0; color: var(--muted); font-size: 15.5px; }
+.card__link { margin: 16px 10px 0; }
+.card__link a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1px; padding-bottom: 2px; transition: background-size .25s var(--ease); }
+.card__link a:hover, .card__link a:focus-visible { background-size: 100% 1px; }
+.card__link a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+
+/* figma makeathon: the words beside ben's like over the real post */
+.figma__grid { align-items: stretch; }
+.figma__text { display: flex; flex-direction: column; }
+.figma__text .hero__actions { margin-top: 28px; }
+.facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: auto; }
+.facts--3 div { border-right: 1px solid var(--line); padding: 20px 16px 20px 0; }
+.facts--3 div + div { padding-left: 16px; }
+.facts--3 div:last-child { border-right: 0; }
+.figma__vis, .awards__vis {
+  position: relative; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line);
+  background:
+    radial-gradient(80% 70% at 50% 30%, rgba(255, 74, 28, .14), transparent 70%),
+    radial-gradient(1px 1px at 1px 1px, rgba(255, 255, 255, .08) 1px, transparent 0) 0 0 / 16px 16px,
+    #0e0e10;
+}
+.figma__vis { min-height: min(680px, calc(100svh - var(--nav-h) - 150px)); }
+.figma__vis .mk-fill { padding-top: 36px; }
+
+/* awards */
+.awards__grid { align-items: stretch; }
+.awards { list-style: none; margin: 40px 0 0; padding: 0; border-bottom: 1px solid var(--line); }
+.awards li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+.awards__what { flex: 1; min-width: 0; }
+.awards__what b { display: block; font-weight: 500; }
+.awards__what small { display: block; margin-top: 3px; font-size: 14.5px; color: var(--muted); }
+.awards__what a { color: var(--accent-2); }
+.awards__when { flex: none; color: var(--accent-2); }
+.awards__vis { min-height: 460px; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards { grid-template-columns: 1fr 1fr; }
-  .cards .card:last-child { grid-column: 1 / -1; }
+  .cards:not(.cards--2) .card:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 820px) {
   .nav__links { display: none; }
@@ -311,6 +362,15 @@ p { margin: 0; }
   .facts { grid-template-columns: 1fr; }
   .facts div:nth-child(odd) { border-right: 0; }
   .facts div:nth-child(even) { padding-left: 0; }
+  .facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts--3 div, .facts--3 div + div { padding: 16px 8px 16px 0; border-right: 0; }
+  .facts--3 dt { font-size: 22px; }
+  .cards--2 { grid-template-columns: 1fr; }
+  .card__vis--app { height: 320px; }
+  .figma__vis { min-height: 540px; }
+  .figma__vis .mk-fill { padding: 20px 14px 0; }
+  .awards__vis { min-height: 420px; }
+  .awards-sec .awards__grid { grid-template-rows: auto 1fr; align-content: stretch; }
   .close__actions .btn { flex: 1 1 100%; }
   .sec { padding-top: calc(var(--nav-h) + 32px); padding-bottom: 56px; }
   /* a phone section is exactly two screens, its content spread across them */
