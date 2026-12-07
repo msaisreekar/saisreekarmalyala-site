@@ -191,3 +191,9 @@
   .figma__panel .mk-fill { padding: 20px 14px 0; }
   .figma__facts dt { font-size: 22px; }
 }
+
+/* the footer grows with the name on a short screen instead of laying the name over the links
+   (the kit locks it to one screen from 1280 up); the links still sit at its foot on a tall one */
+footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(min-content, 1fr) auto; }
+.close--word .close__word { margin-top: auto; }
