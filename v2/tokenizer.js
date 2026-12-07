@@ -113,3 +113,20 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
   new ResizeObserver(() => { if (!running) draw(false); }).observe(stage);
 })();
+
+/* the closing name: set its size so it runs the .wrap from edge to edge */
+(() => {
+  const w = document.querySelector('.close__word');
+  if (!w) return;
+  const fit = () => {
+    w.style.removeProperty('--fit-fs');
+    const probe = document.createElement('span');
+    probe.textContent = w.textContent; probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit';
+    w.append(probe);
+    const fs = parseFloat(getComputedStyle(w).fontSize), wide = probe.getBoundingClientRect().width;
+    probe.remove();
+    if (wide > 0) w.style.setProperty('--fit-fs', (fs * w.clientWidth / wide * 0.995).toFixed(1) + 'px');
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();
