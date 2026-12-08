@@ -226,6 +226,29 @@ footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minma
   .hero--collage .btn-row { flex-direction: row; align-items: center; }
   .hero--collage .btn-row > .btn--primary { flex: 1 1 auto; }
   .hero--collage .hero__proof { display: none; }
-  /* About without its photograph: the words run down the screen, the facts at its foot */
-  #about > .wrap > .about { flex: 1 1 auto; }
+}
+
+/* ---------- a phone: every section as tall as its content, one even rhythm between them ----------
+   (the kit keeps each phone section at least a full screen, which left empty bands under short ones) */
+@media (max-width: 639px) {
+  :root { --padt: 72px; --padb: 32px; }
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0; }
+  main > :is(section, .section):is(.g2, .g2m) > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
+  main > :is(section, .section) > .wrap > :is(.group, .fill) { flex: none; }
+  /* blocks that were pushed to a screen's foot now follow their words */
+  .about__facts, .figma__facts { margin-top: var(--s-6); padding-top: var(--s-5); gap: var(--s-5) var(--s-5); }
+  .about__facts dt { font-size: 24px; }
+  .figma__text .btn-row { margin: var(--s-5) 0 0; }
+  #stack { min-height: 0; }
+  .roles__list { gap: var(--s-5); }
+  /* the mocks at the height their content needs */
+  #projects .panel { --p-h: 260px; height: 260px; }
+  .figma__panel { min-height: 0; height: 520px; }
+  .awards__panel { min-height: 0; height: 360px; }
+  #apps .panel { --p-h: 404px; height: 404px; }
+  #apps .panel:has(.ps) { --p-h: 340px; height: 340px; }
+  .tools li { font-size: 16px; gap: 12px; }
+  .closing__links .footer__col ul { row-gap: 0; }
+  .figma__text .btn-row { margin-top: var(--s-5); }
+  footer.closing > .wrap { row-gap: var(--s-6); }
 }
