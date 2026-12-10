@@ -1,0 +1,13 @@
+# The portfolio and its contact page are open to every crawler.
+# Only the design kit's own demo pages are kept out of search results.
+User-agent: *
+Allow: /
+Disallow: /assets/backgrounds/check.html
+Disallow: /assets/backgrounds/demo.html
+Disallow: /assets/effects/gallery.html
+Disallow: /assets/effects/lab.html
+Disallow: /assets/motion/demo.html
+Disallow: /assets/ui/cards.html
+Disallow: /assets/ui/index.html
+
+Sitemap: https://saisreekarmalyala.is-a.dev/sitemap.xml

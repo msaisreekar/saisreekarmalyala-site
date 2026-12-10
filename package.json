@@ -1,0 +1,8 @@
+{
+  "name": "saisreekarmalyala-site",
+  "private": true,
+  "description": "Portfolio of Sai Sreekar Malyala, served as static files by GitHub Pages",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

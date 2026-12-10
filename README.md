@@ -10,6 +10,18 @@ Plain HTML, CSS and JavaScript, no build step.
 - `assets/system.css`, `assets/system.js`, `assets/layout`, `assets/motion`, `assets/ui`, `assets/effects`: the shared design system
 - `assets/icons/`: brand icons (credits in `icons-credits.json`)
 
+Files for search engines:
+
+- `sitemap.xml` and `robots.txt`
+- `contact/`: the contact page, styled by `assets/css/doc.css`
+- the Person JSON-LD in the head of `index.html`
+
+Tests (no dependencies, Node 20+):
+
+```bash
+npm test
+```
+
 Run locally:
 
 ```bash
