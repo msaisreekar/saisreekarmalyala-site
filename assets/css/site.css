@@ -86,8 +86,6 @@
 .about__facts { margin: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
 .about__facts dt { font-family: var(--font-display); font-size: 28px; letter-spacing: -0.02em; color: var(--accent); }
 .about__facts dd { margin: 4px 0 0; color: var(--muted); font-size: var(--t-small); }
-.about__photo { min-height: 0; height: min(708px, calc(100svh - 192px)); }
-.about__photo .frame__img { object-position: 50% 30%; }
 
 /* ---------- work: the two roles ---------- */
 .roles { align-items: stretch; }
@@ -138,7 +136,6 @@
 @media (max-width: 639px) {
   .tools { grid-auto-rows: 64px; } .tools li { font-size: 18px; } .tools img { width: 28px; height: 28px; }
   #stack { min-height: 100lvh; }
-  .about__photo { height: 420px; }
   .roles__list { gap: var(--s-4); } .role li { padding: 7px 0; }
 }
 
@@ -198,30 +195,35 @@ footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: f
 footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(min-content, 1fr) auto; }
 .close--word .close__word { margin-top: auto; }
 
-/* ---------- a phone: Sai's photograph first, the tokenizer shrunk to its token row under it ---------- */
-.hero__pic { display: none; }
+/* ---------- hero: Sai's photograph in the collage slot; About holds the tokenizer frame ---------- */
+.hero__photo { height: 100%; min-height: 0; border-radius: var(--r-lg); }
+.hero__photo > .hero__pic { object-position: 50% 30%; }
+.about__art { min-height: 0; height: min(708px, calc(100svh - 192px)); }
+@media (max-width: 1023px) {
+  .hero--collage .hero__grid > .hero__photo { height: auto; flex: 1 1 0; min-height: 320px; margin-top: var(--s-6); }
+  .about > .about__art { height: 520px; flex: none; margin-top: 0; }
+}
+
+/* ---------- a phone: Sai's photograph first, the tokenizer shrunk to its token row under it ----------
+   (tokenizer.js moves the window from About into the hero's [data-tok-phone] on a phone) */
 @media (max-width: 639px) {
-  .hero--collage .hero__grid > .hero__art {
-    order: -1; margin: 0 0 var(--s-6); display: flex; flex-direction: column; gap: var(--s-3);
-    background: none; overflow: visible; border-radius: 0;
+  .hero--collage .hero__grid > .hero__photo {
+    order: -1; margin: 0 0 var(--s-5); display: flex; flex-direction: column; gap: var(--s-3);
+    flex: none; height: auto; min-height: 0; overflow: visible; border-radius: 0; background: none;
   }
-  /* the effect script draws its ground with inline styles; on a phone the photograph replaces it */
-  .hero--collage .hero__art { background-color: transparent !important; }
-  .hero__art > :is(.fx-canvas, .loop-pause) { display: none !important; }
   /* a portrait crop, head and shoulders; the hero grows past the screen by what the photograph needs */
   .hero--collage { height: auto; min-height: 100svh; }
-  .hero--collage .hero__grid > .hero__art { flex: none; }
-  .hero__pic { display: block; height: 300px; width: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-lg); }
-  .hero__art > .ly-piece--main.tok { position: static; width: auto; height: auto; flex: none; }
-  .hero__art .tok :is(.tok__bar, .tok__in, .tok__out, .tok__heat) { display: none; }
-  .hero__art .tok .tok__body { padding: 8px 12px 10px; gap: 0; }
-  .hero__art .tok .tok__stage { padding-top: 30px; }
-  .hero__art .tok .tok__t { font-size: 13px; padding: 5px 6px; }
-  /* the About photograph would repeat the hero's: the words and facts stand alone */
-  .about__photo { display: none; }
+  .hero__photo::before { content: none; }
+  .hero__photo > .hero__pic { position: static; display: block; height: 300px; width: 100%; border-radius: var(--r-lg); }
+  .hero__photo > .tok { position: static; align-self: stretch; width: auto; height: auto; flex: none; }
+  .hero__photo .tok :is(.tok__bar, .tok__in, .tok__out, .tok__heat) { display: none; }
+  .hero__photo .tok .tok__body { padding: 8px 12px 10px; gap: 0; }
+  .hero__photo .tok .tok__stage { padding-top: 30px; }
+  .hero__photo .tok .tok__t { font-size: 13px; padding: 5px 6px; }
+  /* About's frame is empty once its window sits in the hero: the words and facts stand alone */
+  .about__art { display: none; }
   /* the hero keeps its button on the first screen under the taller photograph: the two actions share a
      row, the proof line waits for About's facts, and the headline steps down a size */
-  .hero--collage .hero__grid > .hero__art { margin-bottom: var(--s-5); }
   .hero--collage h1 { font-size: 35px; }
   .hero--collage .btn-row { flex-direction: row; align-items: center; }
   .hero--collage .btn-row > .btn--primary { flex: 1 1 auto; }

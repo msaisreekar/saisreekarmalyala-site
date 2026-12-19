@@ -1,11 +1,21 @@
-/* tokenizer.js: the hero window over the photograph. "Sai Sreekar Malyala" is typed, split into six
+/* tokenizer.js: the tokenizer window in About's lit frame (on a phone, moved under the hero photograph). "Sai Sreekar Malyala" is typed, split into six
    tokens, and every token's attention arcs to "ai"; the output reads s + AI. Hovering a token draws that
    token's own attention, and lights its row in the About heatmap (built here from the same weights;
-   hovering a heatmap row does the same). Runs once on load and again when the window is clicked.
+   hovering a heatmap row does the same). Runs once when the window first comes into view and again when it is clicked.
    Without script, or under reduced motion, the window stands finished. The weights are illustrative. */
 (() => {
   const win = document.querySelector('[data-tok]');
   if (!win) return;
+  // a phone shows the window under the hero photograph; wider screens keep it in About's frame
+  const home = win.parentElement, homeNext = win.nextElementSibling;
+  const phoneSlot = document.querySelector('[data-tok-phone]');
+  const phone = matchMedia('(max-width: 639px)');
+  const place = () => {
+    if (phone.matches && phoneSlot) { if (win.parentElement !== phoneSlot) phoneSlot.append(win); }
+    else if (win.parentElement !== home) home.insertBefore(win, homeNext);
+  };
+  place();
+  phone.addEventListener('change', place);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const labels = ['S', 'ai', '␣Sre', 'ekar', '␣Mal', 'yala'];
@@ -112,8 +122,14 @@
 
   const ready = () => {
     if (reduced) { draw(false); return; }
-    run();
     win.addEventListener('click', () => { if (!running) run(); });
+    // play the first run when the window is on screen, so About's frame is not finished before it is seen
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    win.classList.add('is-run');
+    const io = new IntersectionObserver((es) => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); }
+    }, { threshold: 0.35 });
+    io.observe(win);
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ready);
   new ResizeObserver(() => { if (!running) draw(false); }).observe(stage);
